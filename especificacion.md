@@ -4,7 +4,7 @@ Versión documental 0.2 · 5 de noviembre de 2026 · Academic Timetabling Demo.
 
 ## 1. Objetivo, autoridad y estado
 
-Demo local independiente de asignación de secciones a patrones semanales y salas, exclusivamente con datos sintéticos. Esta especificación es la fuente de verdad funcional. `schema.sql` materializa el contrato de datos; `Guia_MVP_Timetabling_Codex.md` organiza la ejecución. Si discrepan, detener el cambio afectado y corregir los documentos antes de implementarlo. Los antecedentes en `local/historico/` no son normativos.
+Demo local independiente de asignación de secciones a patrones semanales y salas, exclusivamente con datos sintéticos. Esta especificación es la fuente de verdad funcional. `src/academic_timetabling_demo/schema.sql` materializa el contrato de datos; `Guia_MVP_Timetabling_Codex.md` organiza la ejecución. Si discrepan, detener el cambio afectado y corregir los documentos antes de implementarlo. Los antecedentes en `local/historico/` no son normativos.
 
 Estado: implementados y revisados los hitos 0 a 5, incluidas exportaciones, grilla HTML y cambio de disponibilidad reproducible. Los resultados medidos constan en `docs/entregas/`, no en esta especificación.
 
@@ -18,7 +18,7 @@ Fuera de 0.1: ruido, traslados, exámenes, asignar docentes o estudiantes, integ
 
 ## 3. Contrato de entrada y esquema
 
-Entradas: un CSV UTF-8 por tabla fuente de `schema.sql`, con encabezados iguales a sus columnas, y `config.json`. Tablas sin registros se representan mediante CSV con encabezado. Los campos de texto se leen como texto, incluidos identificadores. No se aceptan referencias rotas ni duplicados. SQLite usa `PRAGMA foreign_keys=ON` en cada conexión; carga transaccional. La base es derivada y reconstruible desde entradas conservadas.
+Entradas: un CSV UTF-8 por tabla fuente del esquema, con encabezados iguales a sus columnas, y `config.json`. Tablas sin registros se representan mediante CSV con encabezado. Los campos de texto se leen como texto, incluidos identificadores. No se aceptan referencias rotas ni duplicados. SQLite usa `PRAGMA foreign_keys=ON` en cada conexión; carga transaccional. La base es derivada y reconstruible desde entradas conservadas.
 
 | Tabla fuente | Significado |
 |---|---|

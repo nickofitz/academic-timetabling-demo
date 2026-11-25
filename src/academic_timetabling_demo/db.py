@@ -1,6 +1,7 @@
 """Carga transaccional de una entrada validada en SQLite."""
 
 import sqlite3
+from importlib.resources import files
 from pathlib import Path
 
 from academic_timetabling_demo.domain import (
@@ -10,8 +11,9 @@ from academic_timetabling_demo.domain import (
     validate_instance,
 )
 
-# `schema.sql` de la raíz es la única fuente del esquema: la carga se ejecuta desde el repositorio.
-SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schema.sql"
+# `schema.sql` vive dentro del paquete y es la única fuente del esquema. Se lee como recurso
+# para que la carga funcione también con el paquete instalado, fuera del repositorio.
+SCHEMA = files("academic_timetabling_demo").joinpath("schema.sql")
 DERIVED_TABLES = ("alternative", "discarded_alternative", "occupancy")
 
 
@@ -40,7 +42,7 @@ def ensure_schema(connection: sqlite3.Connection) -> None:
     """Crea el esquema en una base vacía; rechaza una base con un esquema distinto."""
     existing = _existing_tables(connection)
     if not existing:
-        connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        connection.executescript(SCHEMA.read_text(encoding="utf-8"))
         return
     missing = {spec.name for spec in TABLES}.union(DERIVED_TABLES) - existing
     if missing:

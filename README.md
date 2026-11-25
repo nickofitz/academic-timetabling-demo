@@ -109,7 +109,7 @@ La documentación técnica preparada para revisión está organizada así:
 
 - [Especificación normativa](especificacion.md): reglas, datos, modelo, costos, estados y aceptación.
 - [Guía de trabajo](Guia_MVP_Timetabling_Codex.md): secuencia, entregables y comandos previstos.
-- [Esquema SQLite](schema.sql): tablas fuente y derivadas; su validación no acredita una aplicación terminada.
+- [Esquema SQLite](src/academic_timetabling_demo/schema.sql): tablas fuente y derivadas; su validación no acredita una aplicación terminada.
 - [Decisiones](docs/decisiones.md) y [colaboración](docs/colaboracion.md).
 - Encargos y entregas de cada hito en `docs/encargos/` y `docs/entregas/`.
 

@@ -27,6 +27,7 @@ Acordadas el 5 de noviembre de 2026. La especificación raíz es normativa.
 | Grilla HTML | Archivo único sin red, con CSP restrictiva, datos en JSON escapado (`<`, `>`, `&`) y nodos creados con `textContent`; vista por sala y semana | Un framework o recursos externos impedirían abrirla offline |
 | Cambio de disponibilidad | Primera sección asignada por `section_id`, primera semana activa, primera sesión y su primer bloque; se retira una sola fila de `teacher_available.csv` y se resuelve con los mismos parámetros efectivos. El informe es un recuento de reasignaciones, no una comparación de calidad | Elegir el cambio a mano haría la demo menos reproducible |
 | Procedencia de datos | `metrics.provenance` registra `data_seed`, `case` y `format_version` solo si `generation.json` coincide con las fuentes (estado `VERIFIED`); si falta, es inválido o no coincide: `ABSENT`, `INVALID` o `MISMATCH` con valores `null`. No decide comparabilidad | Deducir la semilla de datos de la del solver o del nombre de carpeta |
+| Ubicación del esquema | `schema.sql` vive dentro del paquete y se lee con `importlib.resources`, para que el paquete instalado desde GitHub funcione (lo requiere el despliegue web) | Mantenerlo en la raíz: solo funciona ejecutando desde el repositorio |
 
 No se afirma superioridad de CP-SAT ni ahorro institucional. Los tamaños son objetivos de diseño, no mediciones. Los plazos y repartos del documento inicial son antecedentes históricos.
 

@@ -4,7 +4,7 @@ Academic Timetabling Demo · versión documental 0.2 · 5 de noviembre de 2026.
 
 ## 1. Documentos y estado
 
-Reglas, datos, costos, estados y aceptación: `especificacion.md` (fuente de verdad). Esquema: `schema.sql`. Decisiones y alternativas: `docs/decisiones.md`. Reparto y Git: `docs/colaboracion.md`. Esta guía organiza la implementación, sin redefinir esas reglas.
+Reglas, datos, costos, estados y aceptación: `especificacion.md` (fuente de verdad). Esquema: `src/academic_timetabling_demo/schema.sql`. Decisiones y alternativas: `docs/decisiones.md`. Reparto y Git: `docs/colaboracion.md`. Esta guía organiza la implementación, sin redefinir esas reglas.
 
 Estado: existen `generate`, `run --solver cp-sat`, `run --solver greedy` (con `schedule.csv` y `schedule.html` para corridas válidas), `audit`, `compare` y `scripts/demo_change.py` (Hito 5 implementado y revisado).
 
