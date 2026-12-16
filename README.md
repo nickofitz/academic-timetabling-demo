@@ -6,6 +6,11 @@ Demo local de programación académica: asigna cada sección a un patrón semana
 >
 > Prototipo independiente con **datos sintéticos**. No usa información, registros ni sistemas de ninguna institución.
 
+## Proyectos relacionados
+
+- [timetabling-milp-comparison](https://github.com/nickofitz/timetabling-milp-comparison): el mismo modelo como programa lineal entero en Pyomo y PuLP, comparado con CP-SAT en instancias de hasta 200 secciones y con una restricción de compacidad.
+- [timetabling-web](https://github.com/nickofitz/timetabling-web): aplicación web que recibe los datos de una facultad, resuelve con HiGHS o CP-SAT y entrega un horario auditado.
+
 ## Instalación
 
 Requiere [uv](https://docs.astral.sh/uv/), que obtiene Python 3.12 si no está disponible.
@@ -101,19 +106,21 @@ precheck = build_candidates(connection)  # READY o NO_CANDIDATES, con conteos po
 
 Reservas y franjas protegidas son restricciones duras. Los costos se cuentan una vez por patrón semanal o sección, sin multiplicarlos por semanas.
 
-**Fuera de esta versión:** ruido, traslados, asignación de docentes, exámenes, integración institucional, minimizar cambios y comparación con otros solvers.
+**Fuera de esta versión:** ruido, traslados, asignación de docentes, exámenes, integración institucional y minimizar cambios. La comparación con otros solvers se hizo después, en [timetabling-milp-comparison](https://github.com/nickofitz/timetabling-milp-comparison).
 
-## Plan de trabajo
+## Documentación e hitos
 
-La documentación técnica preparada para revisión está organizada así:
+La documentación técnica está organizada así:
 
 - [Especificación normativa](especificacion.md): reglas, datos, modelo, costos, estados y aceptación.
 - [Guía de trabajo](Guia_MVP_Timetabling_Codex.md): secuencia, entregables y comandos previstos.
-- [Esquema SQLite](schema.sql): tablas fuente y derivadas; su validación no acredita una aplicación terminada.
+- [Esquema SQLite](schema.sql): tablas fuente y derivadas.
 - [Decisiones](docs/decisiones.md) y [colaboración](docs/colaboracion.md).
 - Encargos y entregas de cada hito en `docs/encargos/` y `docs/entregas/`.
 
 Los documentos personales y antecedentes se conservan localmente y quedan fuera del repositorio público.
+
+Los seis hitos de la versión 0.1 están completados y aprobados.
 
 | Hito | Trabajo | Condición para aprobar |
 |---|---|---|
@@ -124,7 +131,7 @@ Los documentos personales y antecedentes se conservan localmente y quedan fuera 
 | 4. Comparación | Heurística voraz, métricas y comparación | Mismos datos y pesos; costos comparados solo entre soluciones completas y válidas |
 | 5. Presentación | Exportaciones, HTML filtrable y cambio de disponibilidad | Demo reproducible, sin resultados antiguos ni métricas inventadas |
 
-La demo usa cuatro semanas y semilla de datos 42. Los casos de 16 semanas y mayor tamaño quedan para después de la versión 0.1.
+La demo usa cuatro semanas y semilla de datos 42. Los casos de 16 semanas quedan fuera de la versión 0.1; las instancias de hasta 200 secciones se evalúan en [timetabling-milp-comparison](https://github.com/nickofitz/timetabling-milp-comparison).
 
 ## Forma de trabajo
 
